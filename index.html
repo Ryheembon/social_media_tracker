@@ -1,0 +1,53 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Analytics Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="login-section">
+        <button id="fb-login-btn" class="login-btn">Connect Facebook</button>
+        <div id="user-info" style="display: none;"></div>
+      </div>
+    <div class="container">
+        <header>
+            <h1>Social Media Analytics Dashboard</h1>
+            <p> 
+                track your social media performance
+            </p>
+        </header>
+        <main> 
+            <div class="dashboard-grid">
+                <div class="welcome-card">
+                    <h2>welcome to your dashboard</h2>
+                    <p>our analytics data will appear here once we add the JavaScript functionality. </p>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+    <!-- Facebook SDK -->
+<div id="fb-root"></div>
+<script>
+  window.fbAsyncInit = function() {
+    FB.init({
+      appId      : 'YOUR_APP_ID',  // Replace with your App ID
+      cookie     : true,
+      xfbml      : true,
+      version    : 'v19.0'  // Latest version
+    });
+  };
+
+  (function(d, s, id){
+     var js, fjs = d.getElementsByTagName(s)[0];
+     if (d.getElementById(id)) {return;}
+     js = d.createElement(s); js.id = id;
+     js.src = "https://connect.facebook.net/en_US/sdk.js";
+     fjs.parentNode.insertBefore(js, fjs);
+   }(document, 'script', 'facebook-jssdk'));
+</script>
+</body>
+</html>
