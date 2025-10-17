@@ -87,10 +87,8 @@ const socialMediaData = {
     }
 };
 
-// Make data available globally
 window.socialMediaData = socialMediaData;
 
-// Helper function to format numbers
 function formatNumber(num) {
     if (num >= 1000000) {
         return (num / 1000000).toFixed(1) + 'M';
@@ -100,14 +98,10 @@ function formatNumber(num) {
     return num.toString();
 }
 
-// Create platform cards
 function createPlatformCards() {
     const dashboardGrid = document.querySelector('.dashboard-grid');
-    
-    // Clear existing content
     dashboardGrid.innerHTML = '';
     
-    // Create platform cards
     Object.values(socialMediaData.platforms).forEach(platform => {
         const card = document.createElement('div');
         card.className = 'card platform-card';
@@ -134,7 +128,6 @@ function createPlatformCards() {
         dashboardGrid.appendChild(card);
     });
     
-    // Add weekly summary card
     const summaryCard = document.createElement('div');
     summaryCard.className = 'card summary-card';
     summaryCard.innerHTML = `
@@ -160,7 +153,6 @@ function createPlatformCards() {
 // Facebook API Integration
 let facebookData = null;
 
-// Facebook login function
 function facebookLogin() {
   FB.login(function(response) {
     if (response.authResponse) {
@@ -174,36 +166,28 @@ function facebookLogin() {
   });
 }
 
-// Fetch Facebook data
 function fetchFacebookData(accessToken) {
-  // Get user info
   FB.api('/me', { fields: 'id,name,email' }, function(userResponse) {
     console.log('User data:', userResponse);
     
-    // Get user's pages (if any)
     FB.api('/me/accounts', function(pagesResponse) {
       console.log('Pages data:', pagesResponse);
       
       if (pagesResponse.data && pagesResponse.data.length > 0) {
-        // Get page insights for the first page
         const pageId = pagesResponse.data[0].id;
         const pageAccessToken = pagesResponse.data[0].access_token;
-        
         fetchPageInsights(pageId, pageAccessToken);
       }
     });
   });
 }
 
-// Fetch page insights
 function fetchPageInsights(pageId, accessToken) {
-  // Get page info
   FB.api(`/${pageId}`, { 
     fields: 'name,followers_count,fan_count' 
   }, function(pageResponse) {
     console.log('Page info:', pageResponse);
     
-    // Get page insights (last 30 days)
     FB.api(`/${pageId}/insights`, {
       metric: 'page_impressions,page_reach,page_engaged_users,page_post_engagements',
       period: 'day',
@@ -211,16 +195,12 @@ function fetchPageInsights(pageId, accessToken) {
       until: Math.floor(Date.now() / 1000)
     }, function(insightsResponse) {
       console.log('Page insights:', insightsResponse);
-      
-      // Update your dashboard with real data
       updateDashboardWithFacebookData(pageResponse, insightsResponse);
     });
   });
 }
 
-// Update dashboard with real Facebook data
 function updateDashboardWithFacebookData(pageData, insightsData) {
-  // Find the Facebook card specifically
   const cards = document.querySelectorAll('.platform-card');
   const facebookCard = Array.from(cards).find(card => 
     card.textContent.includes('Facebook')
@@ -250,11 +230,9 @@ function updateDashboardWithFacebookData(pageData, insightsData) {
   }
 }
 
-// Initialize dashboard when page loads
 document.addEventListener('DOMContentLoaded', function() {
     createPlatformCards();
     
-    // Add Facebook login button event
     const loginBtn = document.getElementById('fb-login-btn');
     if (loginBtn) {
         loginBtn.addEventListener('click', facebookLogin);
